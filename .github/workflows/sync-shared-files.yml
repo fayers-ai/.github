@@ -1,0 +1,27 @@
+name: Sync shared files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/instructions/review.instructions.md
+      - .github/instructions/prompts.instructions.md
+      - .github/instructions/python.instructions.md
+      - .github/instructions/typescript.instructions.md
+      - .github/AGENTS.shared.md
+      - .github/PULL_REQUEST_TEMPLATE.md
+      - templates/LICENSE
+      - templates/release-please-config.json
+      - templates/renovate.json
+      - templates/paths/**
+      - default.json
+      - .github/workflows/sync-shared-files.yml
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    # Passes APP_CLIENT_ID and APP_PRIVATE_KEY: the reusable workflow declares no secrets.
+    uses: fayers-ai/ci/.github/workflows/sync-shared-files.yml@main
+    secrets: inherit
