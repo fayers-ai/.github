@@ -22,4 +22,4 @@ A repo can add its own `CONTRIBUTING.md` for repo-specific steps. It must link b
 
 ## Conduct and security
 
-Follow the [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
+Follow the [code of conduct](https://github.com/fayers-ai/.github/blob/main/CODE_OF_CONDUCT.md). Report vulnerabilities as described in [SECURITY.md](https://github.com/fayers-ai/.github/blob/main/SECURITY.md).
