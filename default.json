@@ -1,0 +1,128 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "dependencyDashboardLabels": [
+    "dependency-dashboard"
+  ],
+  "extends": [
+    "config:recommended",
+    "group:allNonMajor"
+  ],
+  "minimumReleaseAge": "3 days",
+  "groupSingleUpdates": true,
+  "prConcurrentLimit": 4,
+  "automerge": true,
+  "platformAutomerge": true,
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)pi/settings\\.json$/"
+      ],
+      "matchStrings": [
+        "\"npm:(?<depName>(?:@[^\"@/]+/)?[^\"@/]+)@(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "npm"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "github actions",
+      "groupSlug": "github-actions"
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "matchManagers": [
+        "!github-actions",
+        "!custom.regex"
+      ],
+      "groupSlug": "major-updates",
+      "addLabels": [
+        "needs-review"
+      ]
+    },
+    {
+      "matchPackageNames": [
+        "*"
+      ],
+      "addLabels": [
+        "review:agent"
+      ]
+    },
+    {
+      "matchRepositories": [
+        "fayers-ai/prompts"
+      ],
+      "minimumReleaseAge": "1 day"
+    },
+    {
+      "matchRepositories": [
+        "fayers-ai/prompts"
+      ],
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "groupName": "pi extensions",
+      "groupSlug": "pi-extensions",
+      "separateMajorMinor": false
+    },
+    {
+      "matchRepositories": [
+        "fayers-ai/prompts"
+      ],
+      "matchPackageNames": [
+        "@earendil-works/pi-ai",
+        "@earendil-works/pi-coding-agent",
+        "@earendil-works/pi-tui"
+      ],
+      "groupName": "pi extensions",
+      "groupSlug": "pi-extensions",
+      "separateMajorMinor": false
+    },
+    {
+      "matchFileNames": [
+        ".github/AGENTS.shared.md",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".github/instructions/prompts.instructions.md",
+        ".github/instructions/python.instructions.md",
+        ".github/instructions/review.instructions.md",
+        ".github/instructions/typescript.instructions.md",
+        ".github/pr-body.json",
+        ".github/review.json",
+        ".github/scripts/pr-body.js",
+        ".github/scripts/upgrade-smoke-hooks.sh",
+        ".github/workflows/copilot-setup-steps.yml",
+        ".github/workflows/hide-outdated-copilot-reviews.yml",
+        ".github/workflows/pr-event.yml",
+        ".github/workflows/pr-review.yml",
+        ".github/workflows/project-automation.yml",
+        ".github/workflows/size-comment.yml",
+        ".node-version",
+        "LICENSE",
+        "release-please-config.json",
+        "renovate.json",
+        "src/cline_hooks/state/names.py",
+        "src/cline_hooks/state/repos.json",
+        "src/cline_hooks/state/tool_paths.py",
+        "src/fai_core/names.py",
+        "src/fai_core/repos.json",
+        "src/fai_core/tool_paths.py",
+        "src/llm_prompts/names.py",
+        "src/llm_prompts/repos.json",
+        "src/llm_prompts/tool_paths.py",
+        "src/mcp_memory/names.py",
+        "src/mcp_memory/repos.json",
+        "src/mcp_memory/tool_paths.py",
+        "tests/test_shared_tool_paths.py"
+      ],
+      "enabled": false
+    }
+  ]
+}
