@@ -2,6 +2,10 @@ name: Feature
 description: Suggest a new feature or change
 type: Feature
 body:
+  - type: markdown
+    attributes:
+      value: |
+        After filing, set the Priority flags, Est lines and Effort flags. See [CONTRIBUTING.md](https://github.com/fayers-ai/.github/blob/main/CONTRIBUTING.md#issues). Do not set scores, bands or dates.
   - type: textarea
     id: problem
     attributes:
